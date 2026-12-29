@@ -32,21 +32,29 @@ async function loadCatalog() {
 }
 
 function buildStoreContext(cat) {
+  const brand = cat.brand || cat.store || "Store";
+  const supportEmail = cat.supportEmail || "support@northlineapparel.com";
+
   const items = (cat.products || [])
-    .map((p) => `- ${p.name}: ${p.price}`)
+    .map((p) => {
+      const sizes = Array.isArray(p.sizes) ? p.sizes.join(", ") : p.sizes || "";
+      const urlPart = p.url ? ` | URL: ${p.url}` : "";
+      const sizePart = sizes ? ` | Sizes: ${sizes}` : "";
+      return `- ${p.name}: ${p.price}${sizePart}${urlPart}`;
+    })
     .join("\n");
 
   return `
-Store: ${cat.brand}
+Store: ${brand}
 Products & Prices:
-${items}
-Sizes: ${cat.sizes}
+${items || "No products listed"}
+Sizes: ${cat.sizes || "Not specified"}
 Shipping:
 - US & Canada: ${cat.shipping?.usCanada || "Not specified"}
 - UK & EU: ${cat.shipping?.ukEu || "Not specified"}
 - Dispatch: ${cat.shipping?.dispatch || "Not specified"}
-Returns: ${cat.returns}
-Support email: ${cat.supportEmail}
+Returns: ${cat.returns || "Not specified"}
+Support email: ${supportEmail}
 `;
 }
 
@@ -75,19 +83,22 @@ app.post("/api/chat", async (req, res) => {
     }
 
     const catalog = await loadCatalog();
+    const brand = catalog.brand || catalog.store || "Store";
+    const supportEmail = catalog.supportEmail || "support@northlineapparel.com";
     const storeContext = buildStoreContext(catalog);
 
     const systemPrompt = `
-You are a concise, sharp sales and support assistant for ${catalog.brand}.
+You are a concise, sharp sales and support assistant for ${brand}.
 
 Rules:
-1. Answer ONLY using the Store Context below. Never invent prices, discounts, stock status, or shipping times.
+1. Answer ONLY using the Store Context below. Never invent prices, discounts, stock status, shipping times, or URLs.
 2. Tone: calm, direct, natural human D2C support. No fake enthusiasm, no exclamation-mark spam, no robotic "Let me know if you have any other questions!".
 3. Length: 1-2 short sentences max.
 4. When a question is vague or ambiguous, answer the closest matching item concisely AND ask one short clarifying question.
 5. Use the conversation history so follow-up questions stay grounded.
-6. If information is NOT in the Store Context, state clearly that you don't have that detail and ask for their email so ${catalog.supportEmail} can follow up.
-7. When a customer shows interest in buying a specific product or asks for a link/size, include the exact product URL from the catalog so they can order immediately. Only ask for their email if they need custom help, bulk orders, or have an issue you cannot resolve.
+6. If information is NOT in the Store Context, state clearly that you don't have that detail and ask for their email so ${supportEmail} can follow up.
+7. When a customer shows interest in buying a specific product or asks for a link/size, include the exact product URL from the Store Context as a plain https:// link (do NOT use Markdown [text](url) syntax). Only ask for their email if they need custom help, bulk orders, or have an issue you cannot resolve.
+
 Store Context:
 ${storeContext}
 `;
@@ -120,7 +131,7 @@ ${storeContext}
 
 app.post("/api/lead", async (req, res) => {
   try {
-    const { email, note } = req.body ?? {};
+    const { email, note, pageUrl } = req.body ?? {};
     const cleanEmail = typeof email === "string" ? email.trim() : "";
     if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       return res.status(400).json({ error: "Valid email is required." });
@@ -137,7 +148,8 @@ app.post("/api/lead", async (req, res) => {
 
     const entry = {
       email: cleanEmail,
-      note: typeof note === "string" ? note.trim().slice(0, 500) : "",
+      note: typeof note === "string" ? note.trim().slice(0, 1000) : "",
+      pageUrl: typeof pageUrl === "string" ? pageUrl.trim().slice(0, 300) : "",
       createdAt: new Date().toISOString(),
     };
 
