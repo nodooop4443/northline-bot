@@ -1,0 +1,16 @@
+{
+  "brand": "Northline Apparel",
+  "supportEmail": "support@northlineapparel.com",
+  "products": [
+    { "name": "Heavyweight Hoodie", "price": "$78" },
+    { "name": "Everyday Tee", "price": "$34" },
+    { "name": "Cargo Sweatpants", "price": "$65" }
+  ],
+  "sizes": "S, M, L, XL. Fit is oversized boxy; size down for a standard fit.",
+  "shipping": {
+    "usCanada": "$7 (free over $90), 3-5 business days.",
+    "ukEu": "$14, 6-9 business days.",
+    "dispatch": "Dispatches within 24 hours (Mon-Fri)."
+  },
+  "returns": "30-day free returns/exchanges on unworn items with original tags."
+}
