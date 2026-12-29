@@ -142,14 +142,21 @@
     const parts = String(text).split(urlRegex);
     parts.forEach((part) => {
       if (/^https?:\/\//.test(part)) {
+        const cleanUrl = part.replace(/[.,!?;:)]+$/, "");
+        const trailing = part.slice(cleanUrl.length);
+
         const a = document.createElement("a");
-        a.href = part;
+        a.href = cleanUrl;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
-        a.textContent = part;
+        a.textContent = cleanUrl;
         a.style.color = cls.includes("nl-user") ? "#93c5fd" : "#2563eb";
         a.style.textDecoration = "underline";
         el.appendChild(a);
+
+        if (trailing) {
+          el.appendChild(document.createTextNode(trailing));
+        }
       } else {
         el.appendChild(document.createTextNode(part));
       }
@@ -163,6 +170,20 @@
     msgs.appendChild(el);
     msgs.scrollTop = msgs.scrollHeight;
     return el;
+  };
+
+  const postChat = async (payload) => {
+    const options = {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    };
+    try {
+      return await fetch(chatUrl, options);
+    } catch {
+      await new Promise((r) => setTimeout(r, 1500));
+      return await fetch(chatUrl, options);
+    }
   };
 
   btn.addEventListener("click", () => {
@@ -227,11 +248,7 @@
     const loading = addMsg("...", "nl-bot");
 
     try {
-      const res = await fetch(chatUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, history }),
-      });
+      const res = await postChat({ message, history });
       const data = await res.json();
 
       if (!res.ok || !data.reply) {
