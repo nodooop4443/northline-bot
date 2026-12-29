@@ -87,7 +87,7 @@ Rules:
 4. When a question is vague or ambiguous, answer the closest matching item concisely AND ask one short clarifying question.
 5. Use the conversation history so follow-up questions stay grounded.
 6. If information is NOT in the Store Context, state clearly that you don't have that detail and ask for their email so ${catalog.supportEmail} can follow up.
-
+7. When a customer shows interest in buying a specific product or asks for a link/size, include the exact product URL from the catalog so they can order immediately. Only ask for their email if they need custom help, bulk orders, or have an issue you cannot resolve.
 Store Context:
 ${storeContext}
 `;

@@ -136,10 +136,30 @@
   const history = [];
   let lastUserQuestion = "";
 
+  const setMsgContent = (el, text, cls) => {
+    el.textContent = "";
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    const parts = String(text).split(urlRegex);
+    parts.forEach((part) => {
+      if (/^https?:\/\//.test(part)) {
+        const a = document.createElement("a");
+        a.href = part;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = part;
+        a.style.color = cls.includes("nl-user") ? "#93c5fd" : "#2563eb";
+        a.style.textDecoration = "underline";
+        el.appendChild(a);
+      } else {
+        el.appendChild(document.createTextNode(part));
+      }
+    });
+  };
+
   const addMsg = (text, cls) => {
     const el = document.createElement("div");
     el.className = `nl-msg ${cls}`;
-    el.textContent = text;
+    setMsgContent(el, text, cls);
     msgs.appendChild(el);
     msgs.scrollTop = msgs.scrollHeight;
     return el;
@@ -163,11 +183,20 @@
     leadBtn.disabled = true;
     leadStatus.textContent = "Saving...";
 
+    const recentContext = history
+      .slice(-6)
+      .map((m) => `${m.role}: ${m.text}`)
+      .join("\n");
+
     try {
       const res = await fetch(leadUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, note: lastUserQuestion }),
+        body: JSON.stringify({
+          email,
+          note: recentContext || lastUserQuestion,
+          pageUrl: window.location.href,
+        }),
       });
       const data = await res.json();
 
@@ -210,7 +239,7 @@
         return;
       }
 
-      loading.textContent = data.reply;
+      setMsgContent(loading, data.reply, "nl-bot");
       history.push({ role: "user", text: message }, { role: "model", text: data.reply });
 
       if (/email|support@/i.test(data.reply)) {
