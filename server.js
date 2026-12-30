@@ -25,6 +25,9 @@ const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
 const catalogPath = path.join(__dirname, "catalog.json");
 const leadsPath = path.join(__dirname, "leads.json");
+const LEAD_WEBHOOK_URL =
+  process.env.LEAD_WEBHOOK_URL ||
+  "https://script.google.com/macros/s/AKfycbxrokad6ytzpy19dSFUgSLZqQbL7vI7IcJy29sgUOGprz3SvJGaI2_hwNBAOx9clUSq/exec";
 
 async function loadCatalog() {
   const raw = await fs.readFile(catalogPath, "utf8");
@@ -137,15 +140,6 @@ app.post("/api/lead", async (req, res) => {
       return res.status(400).json({ error: "Valid email is required." });
     }
 
-    let leads = [];
-    try {
-      const existing = await fs.readFile(leadsPath, "utf8");
-      leads = JSON.parse(existing);
-      if (!Array.isArray(leads)) leads = [];
-    } catch {
-      leads = [];
-    }
-
     const entry = {
       email: cleanEmail,
       note: typeof note === "string" ? note.trim().slice(0, 1000) : "",
@@ -153,10 +147,41 @@ app.post("/api/lead", async (req, res) => {
       createdAt: new Date().toISOString(),
     };
 
-    leads.push(entry);
-    await fs.writeFile(leadsPath, JSON.stringify(leads, null, 2), "utf8");
+    let sheetSynced = false;
+    if (LEAD_WEBHOOK_URL) {
+      try {
+        const webhookRes = await fetch(LEAD_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry),
+          redirect: "follow",
+        });
+        sheetSynced = webhookRes.ok;
+        if (!webhookRes.ok) {
+          console.error("Sheets Webhook HTTP Error:", webhookRes.status);
+        }
+      } catch (webhookErr) {
+        console.error("Sheets Webhook Fetch Error:", webhookErr);
+      }
+    }
 
-    res.status(201).json({ ok: true, lead: entry });
+    // Best-effort local backup (non-fatal on ephemeral/read-only filesystems)
+    try {
+      let leads = [];
+      try {
+        const existing = await fs.readFile(leadsPath, "utf8");
+        leads = JSON.parse(existing);
+        if (!Array.isArray(leads)) leads = [];
+      } catch {
+        leads = [];
+      }
+      leads.push(entry);
+      await fs.writeFile(leadsPath, JSON.stringify(leads, null, 2), "utf8");
+    } catch (fsErr) {
+      console.warn("Local leads.json backup skipped:", fsErr.message);
+    }
+
+    res.status(201).json({ ok: true, sheetSynced, lead: entry });
   } catch (err) {
     console.error("Lead Save Error:", err);
     res.status(500).json({ error: "Failed to save lead." });
