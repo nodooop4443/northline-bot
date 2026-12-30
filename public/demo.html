@@ -11,7 +11,6 @@
       --ink: #141413;
       --muted: #666560;
       --line: #e4e3de;
-      --accent: #141413;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -49,6 +48,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -73,7 +73,6 @@
       border-radius: 999px;
       font-size: 13px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .filter-btn.active,
@@ -86,18 +85,17 @@
     main {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 36px 24px 80px;
+      padding: 32px 24px 80px;
     }
 
     .hero {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 40px 36px;
+      padding: 36px;
       display: grid;
       grid-template-columns: 1.4fr 1fr;
-      gap: 28px;
-      align-items: center;
+      gap: 24px;
       margin-bottom: 32px;
     }
 
@@ -110,16 +108,15 @@
     }
 
     h1 {
-      font-size: clamp(28px, 4vw, 44px);
+      font-size: clamp(28px, 4vw, 42px);
       line-height: 1.08;
       letter-spacing: -0.03em;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero p {
       color: var(--muted);
-      max-width: 52ch;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero-meta {
@@ -132,35 +129,17 @@
       background: var(--bg);
       border: 1px solid var(--line);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px;
     }
 
-    .meta-box strong {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 2px;
-    }
-
-    .meta-box span {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .meta-box strong { display: block; font-size: 14px; }
+    .meta-box span { font-size: 12px; color: var(--muted); }
 
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       margin-bottom: 18px;
-    }
-
-    .section-head h2 {
-      font-size: 20px;
-      letter-spacing: -0.02em;
-    }
-
-    .section-head span {
-      font-size: 13px;
-      color: var(--muted);
     }
 
     .grid {
@@ -176,30 +155,38 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      scroll-margin-top: 90px;
     }
 
-    .card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+    .card.highlight {
+      outline: 2px solid var(--ink);
     }
 
     .thumb {
       height: 210px;
       background: var(--swatch, #e9e8e2);
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      padding: 16px;
+      align-items: center;
+      justify-content: center;
       position: relative;
+      padding: 18px;
+    }
+
+    .thumb svg {
+      width: 128px;
+      height: 128px;
+      opacity: 0.9;
     }
 
     .tag {
-      background: rgba(255, 255, 255, 0.9);
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      background: rgba(255, 255, 255, 0.92);
       color: var(--ink);
       font-size: 11px;
       font-weight: 600;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -220,27 +207,10 @@
       align-items: baseline;
     }
 
-    .card-title {
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .price {
-      font-weight: 700;
-      font-size: 15px;
-      white-space: nowrap;
-    }
-
-    .card-desc {
-      font-size: 13px;
-      color: var(--muted);
-      flex: 1;
-    }
-
-    .sizes {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .card-title { font-size: 16px; font-weight: 600; }
+    .price { font-weight: 700; font-size: 15px; }
+    .card-desc { font-size: 13px; color: var(--muted); flex: 1; }
+    .sizes { font-size: 12px; color: var(--muted); }
 
     .card-actions {
       display: flex;
@@ -255,23 +225,79 @@
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
-      text-decoration: none;
       border: 1px solid var(--ink);
       cursor: pointer;
       background: transparent;
       color: var(--ink);
     }
 
-    .btn.primary {
-      background: var(--ink);
-      color: #fff;
+    .btn.primary { background: var(--ink); color: #fff; }
+
+    /* Product Quick-Buy Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 20px;
     }
 
-    .info-strip {
-      margin-top: 40px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 540px;
+      width: 100%;
+      padding: 24px;
+      border: 1px solid var(--line);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+
+    .size-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 14px 0 18px;
+    }
+
+    .size-pill {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .size-pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .modal-status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #166534;
+      min-height: 18px;
     }
 
     .info-card {
@@ -279,16 +305,6 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 20px;
-    }
-
-    .info-card h3 {
-      font-size: 15px;
-      margin-bottom: 6px;
-    }
-
-    .info-card p {
-      font-size: 13px;
-      color: var(--muted);
     }
 
     footer {
@@ -300,12 +316,8 @@
     }
 
     @media (max-width: 900px) {
-      .hero, .grid, .info-strip {
-        grid-template-columns: 1fr;
-      }
-      .hero-meta {
-        grid-template-columns: 1fr;
-      }
+      .hero, .grid { grid-template-columns: 1fr; }
+      .hero-meta { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -314,7 +326,7 @@
 
   <header>
     <div class="nav">
-      <a class="brand" href="#">NORTHLINE APPAREL</a>
+      <a class="brand" href="#top" id="top">NORTHLINE APPAREL</a>
       <div class="filters" id="filters">
         <button class="filter-btn active" data-cat="all">All (9)</button>
         <button class="filter-btn" data-cat="outerwear">Outerwear</button>
@@ -330,22 +342,11 @@
       <div>
         <div class="eyebrow">FW26 Core Collection</div>
         <h1>Architectural basics built for daily rotation.</h1>
-        <p>
-          Midweight fleece, brushed cotton tees, and weather-resistant layers. Ask the assistant in the bottom-right corner about sizing, stock, or exact product links.
-        </p>
+        <p>Midweight fleece, brushed cotton tees, and weather-resistant layers. Open any item to preview sizing or ask the assistant in the bottom-right corner.</p>
         <div class="hero-meta">
-          <div class="meta-box">
-            <strong>480 GSM</strong>
-            <span>Loopback fleece</span>
-          </div>
-          <div class="meta-box">
-            <strong>24–48h</strong>
-            <span>Dispatch window</span>
-          </div>
-          <div class="meta-box">
-            <strong>30 Days</strong>
-            <span>Free size exchanges</span>
-          </div>
+          <div class="meta-box"><strong>480 GSM</strong><span>Loopback fleece</span></div>
+          <div class="meta-box"><strong>24–48h</strong><span>Dispatch window</span></div>
+          <div class="meta-box"><strong>30 Days</strong><span>Free size exchanges</span></div>
         </div>
       </div>
       <div class="info-card">
@@ -363,48 +364,82 @@
     </div>
 
     <section class="grid" id="catalogGrid"></section>
-
-    <section class="info-strip">
-      <div class="info-card">
-        <h3>Shipping</h3>
-        <p>US & Canada: 3–5 business days ($8 flat, free over $120). UK & EU: 5–8 business days ($14 flat).</p>
-      </div>
-      <div class="info-card">
-        <h3>Returns & Exchanges</h3>
-        <p>30-day unworn returns with tags attached. Instant size exchanges on hoodies, tees, and outerwear.</p>
-      </div>
-      <div class="info-card">
-        <h3>Support & Wholesale</h3>
-        <p>Questions or team orders: support@northlineapparel.com or leave your email inside the chat widget.</p>
-      </div>
-    </section>
   </main>
+
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" id="modalCat">CATEGORY</div>
+          <h3 id="modalTitle">Product</h3>
+        </div>
+        <button class="close-btn" id="closeModal">Close</button>
+      </div>
+      <p id="modalPrice" style="font-weight:700;font-size:18px;margin-bottom:8px;"></p>
+      <p id="modalDesc" style="color:var(--muted);font-size:14px;"></p>
+      <div class="size-row" id="modalSizes"></div>
+      <div class="card-actions">
+        <button class="btn primary" id="modalBuyBtn">Add to Bag (Demo)</button>
+        <button class="btn" id="modalAskBtn">Ask AI about this</button>
+      </div>
+      <div class="modal-status" id="modalStatus"></div>
+    </div>
+  </div>
 
   <footer>Northline Apparel Demo · Powered by AI Sales & Support Widget</footer>
 
   <script>
     const PRODUCTS = [
-      { name: "Heavyweight Hoodie", category: "tops", price: "$78", sizes: "XS–XXL", swatch: "#d6d3cb", desc: "Boxy 480 GSM organic cotton hoodie with double-lined hood." },
-      { name: "Everyday Tee", category: "tops", price: "$34", sizes: "XS–XXL", swatch: "#e5e3dc", desc: "260 GSM combed jersey tee with ribbed collar that holds shape." },
-      { name: "Cargo Sweatpants", category: "bottoms", price: "$65", sizes: "S–XL", swatch: "#cfd2cc", desc: "Relaxed tapered fleece pants with gusseted utility pockets." },
-      { name: "Storm Shell Jacket", category: "outerwear", price: "$145", sizes: "S–XL", swatch: "#c2c9cf", desc: "3-layer seam-sealed wind and rain shell with packable hood." },
-      { name: "Wool Overshirt", category: "outerwear", price: "$118", sizes: "S–XXL", swatch: "#cbbba8", desc: "Structured brushed wool-blend overshirt for transitional weather." },
-      { name: "Pleated Track Trouser", category: "bottoms", price: "$88", sizes: "S–XL", swatch: "#d4d4d8", desc: "Water-repellent nylon weave with clean drape and zip cuffs." },
-      { name: "Thermal Waffle Longsleeve", category: "tops", price: "$46", sizes: "XS–XL", swatch: "#ddd6ce", desc: "Breathable honeycomb knit designed for layering under shells." },
-      { name: "Corduroy Camp Cap", category: "accessories", price: "$28", sizes: "One Size", swatch: "#c7b9a5", desc: "5-panel low-profile cap with adjustable strapback closure." },
-      { name: "Commuter Duffel 35L", category: "accessories", price: "$96", sizes: "35L", swatch: "#c5c7c4", desc: "Ballistic nylon weekender with laptop sleeve and shoe pocket." }
+      { slug: "heavyweight-hoodie", name: "Heavyweight Hoodie", category: "tops", price: "$78", sizes: ["XS","S","M","L","XL","XXL"], swatch: "#d6d3cb", desc: "Boxy 480 GSM organic cotton hoodie with double-lined hood." },
+      { slug: "everyday-tee", name: "Everyday Tee", category: "tops", price: "$34", sizes: ["XS","S","M","L","XL","XXL"], swatch: "#e5e3dc", desc: "260 GSM combed jersey tee with ribbed collar that holds shape." },
+      { slug: "cargo-sweatpants", name: "Cargo Sweatpants", category: "bottoms", price: "$65", sizes: ["S","M","L","XL"], swatch: "#cfd2cc", desc: "Relaxed tapered fleece pants with gusseted utility pockets." },
+      { slug: "storm-shell-jacket", name: "Storm Shell Jacket", category: "outerwear", price: "$145", sizes: ["S","M","L","XL"], swatch: "#c2c9cf", desc: "3-layer seam-sealed wind and rain shell with packable hood." },
+      { slug: "wool-overshirt", name: "Wool Overshirt", category: "outerwear", price: "$118", sizes: ["S","M","L","XL","XXL"], swatch: "#cbbba8", desc: "Structured brushed wool-blend overshirt for transitional weather." },
+      { slug: "pleated-track-trouser", name: "Pleated Track Trouser", category: "bottoms", price: "$88", sizes: ["S","M","L","XL"], swatch: "#d4d4d8", desc: "Water-repellent nylon weave with clean drape and zip cuffs." },
+      { slug: "thermal-waffle-longsleeve", name: "Thermal Waffle Longsleeve", category: "tops", price: "$46", sizes: ["XS","S","M","L","XL"], swatch: "#ddd6ce", desc: "Breathable honeycomb knit designed for layering under shells." },
+      { slug: "corduroy-camp-cap", name: "Corduroy Camp Cap", category: "accessories", price: "$28", sizes: ["One Size"], swatch: "#c7b9a5", desc: "5-panel low-profile cap with adjustable strapback closure." },
+      { slug: "commuter-duffel-35l", name: "Commuter Duffel 35L", category: "accessories", price: "$96", sizes: ["35L"], swatch: "#c5c7c4", desc: "Ballistic nylon weekender with laptop sleeve and shoe pocket." }
     ];
+
+    function itemSvg(category) {
+      if (category === "bottoms") {
+        return `<svg viewBox="0 0 120 120" fill="none" stroke="#141413" stroke-width="2.5">
+          <path d="M36 18h48l6 86H65l-5-54-5 54H30l6-86z" fill="#fff"/>
+          <path d="M36 32h48" />
+        </svg>`;
+      }
+      if (category === "outerwear") {
+        return `<svg viewBox="0 0 120 120" fill="none" stroke="#141413" stroke-width="2.5">
+          <path d="M42 20h36l24 22-14 16-10-10v56H42V48l-10 10-14-16 24-22z" fill="#fff"/>
+          <path d="M60 20v84" />
+        </svg>`;
+      }
+      if (category === "accessories") {
+        return `<svg viewBox="0 0 120 120" fill="none" stroke="#141413" stroke-width="2.5">
+          <rect x="20" y="42" width="80" height="46" rx="12" fill="#fff"/>
+          <path d="M40 42V30a20 20 0 0 1 40 0v12" />
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 120 120" fill="none" stroke="#141413" stroke-width="2.5">
+        <path d="M38 22h44l22 20-13 15-11-9v57H40V48l-11 9-13-15 22-20z" fill="#fff"/>
+        <path d="M46 22a14 14 0 0 0 28 0" />
+      </svg>`;
+    }
 
     const grid = document.getElementById("catalogGrid");
     const countLabel = document.getElementById("countLabel");
     const filters = document.getElementById("filters");
+    const modal = document.getElementById("productModal");
+    let activeProduct = null;
+    let selectedSize = "";
 
     function render(cat = "all") {
       const list = cat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === cat);
       countLabel.textContent = `Showing ${list.length} item${list.length === 1 ? "" : "s"}`;
       grid.innerHTML = list.map(p => `
-        <article class="card">
+        <article class="card" id="${p.slug}">
           <div class="thumb" style="--swatch:${p.swatch}">
+            ${itemSvg(p.category)}
             <span class="tag">${p.category}</span>
           </div>
           <div class="card-body">
@@ -413,28 +448,85 @@
               <span class="price">${p.price}</span>
             </div>
             <p class="card-desc">${p.desc}</p>
-            <div class="sizes">Sizes: ${p.sizes}</div>
+            <div class="sizes">Sizes: ${p.sizes.join(", ")}</div>
             <div class="card-actions">
-              <button class="btn primary" onclick="askAbout('${p.name.replace(/'/g, "\\'")}')">Ask AI</button>
+              <button class="btn primary" onclick="openProduct('${p.slug}')">View / Buy</button>
+              <button class="btn" onclick="askAbout('${p.name.replace(/'/g, "\\'")}')">Ask AI</button>
             </div>
           </div>
         </article>
       `).join("");
     }
 
+    function openProduct(slug) {
+      const p = PRODUCTS.find(x => x.slug === slug) || PRODUCTS[0];
+      activeProduct = p;
+      selectedSize = p.sizes[0] || "";
+      document.getElementById("modalCat").textContent = p.category;
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalPrice").textContent = p.price;
+      document.getElementById("modalDesc").textContent = p.desc;
+      document.getElementById("modalStatus").textContent = "";
+
+      const sizesEl = document.getElementById("modalSizes");
+      sizesEl.innerHTML = p.sizes.map((s, idx) =>
+        `<button class="size-pill ${idx === 0 ? "active" : ""}" data-size="${s}">${s}</button>`
+      ).join("");
+      sizesEl.querySelectorAll(".size-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          sizesEl.querySelectorAll(".size-pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedSize = btn.dataset.size;
+        });
+      });
+
+      history.replaceState(null, "", `#${p.slug}`);
+      modal.classList.add("open");
+    }
+
+    function openChatWidget() {
+      const candidates = Array.from(document.querySelectorAll("button, [role='button']")).filter(el => {
+        if (el.closest("#productModal") || el.closest("header") || el.closest("main")) return false;
+        const txt = (el.textContent || "").toLowerCase();
+        const aria = (el.getAttribute("aria-label") || "").toLowerCase();
+        return txt.includes("chat") || aria.includes("chat") || el.id.toLowerCase().includes("chat");
+      });
+      const panel = document.querySelector("[data-chat-open], .chat-open, .widget-open");
+      if (panel) panel.classList.add("open");
+      if (candidates[0]) candidates[0].click();
+      window.dispatchEvent(new CustomEvent("northline:open-chat"));
+    }
+
     function askAbout(name) {
-      const input = document.querySelector('input[placeholder*="question"], textarea[placeholder*="question"]');
-      const chatToggle = Array.from(document.querySelectorAll("button")).find(b => b.textContent.trim() === "Chat");
-      if (chatToggle && !input) chatToggle.click();
+      modal.classList.remove("open");
+      openChatWidget();
       setTimeout(() => {
-        const inp = document.querySelector('input[placeholder*="question"], textarea[placeholder*="question"]');
+        const inputs = Array.from(document.querySelectorAll("input, textarea")).filter(el => {
+          if (el.closest("#productModal")) return false;
+          const ph = (el.placeholder || "").toLowerCase();
+          return ph.includes("question") || ph.includes("message") || ph.includes("ask");
+        });
+        const inp = inputs[inputs.length - 1];
         if (inp) {
           inp.focus();
           inp.value = `Tell me about the ${name} — sizing and availability?`;
           inp.dispatchEvent(new Event("input", { bubbles: true }));
         }
-      }, 120);
+      }, 200);
     }
+
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+
+    document.getElementById("modalBuyBtn").addEventListener("click", () => {
+      if (!activeProduct) return;
+      document.getElementById("modalStatus").textContent =
+        `Demo bag: added ${activeProduct.name} (${selectedSize}) — ${activeProduct.price}.`;
+    });
+
+    document.getElementById("modalAskBtn").addEventListener("click", () => {
+      if (activeProduct) askAbout(activeProduct.name);
+    });
 
     filters.addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
@@ -444,7 +536,19 @@
       render(btn.dataset.cat);
     });
 
+    function handleHash() {
+      const slug = location.hash.replace(/^#/, "");
+      if (!slug) return;
+      const match = PRODUCTS.find(p => p.slug === slug);
+      if (match) {
+        render("all");
+        openProduct(match.slug);
+      }
+    }
+
     render();
+    handleHash();
+    window.addEventListener("hashchange", handleHash);
   </script>
 
   <script src="/widget.js"></script>
