@@ -1,23 +1,22 @@
 {
-  "store": "Northline Apparel",
+  "brand": "Northline Apparel",
+  "supportEmail": "support@northlineapparel.com",
+  "sizes": "XS–XXL on most tops, S–XL on bottoms and outerwear",
+  "shipping": {
+    "usCanada": "3–5 business days ($8 flat, free over $120)",
+    "ukEu": "5–8 business days ($14 flat)",
+    "dispatch": "24–48 hours on in-stock orders"
+  },
+  "returns": "30-day unworn returns and free size exchanges",
   "products": [
-    {
-      "name": "Heavyweight Hoodie",
-      "price": "$78",
-      "sizes": ["S", "M", "L", "XL"],
-      "url": "https://northlineapparel.com/products/heavyweight-hoodie"
-    },
-    {
-      "name": "Everyday Tee",
-      "price": "$34",
-      "sizes": ["S", "M", "L", "XL"],
-      "url": "https://northlineapparel.com/products/everyday-tee"
-    },
-    {
-      "name": "Cargo Sweatpants",
-      "price": "$65",
-      "sizes": ["S", "M", "L", "XL"],
-      "url": "https://northlineapparel.com/products/cargo-sweatpants"
-    }
+    { "name": "Heavyweight Hoodie", "price": "$78", "sizes": ["XS", "S", "M", "L", "XL", "XXL"], "url": "https://northline-bot.onrender.com/demo.html#heavyweight-hoodie" },
+    { "name": "Everyday Tee", "price": "$34", "sizes": ["XS", "S", "M", "L", "XL", "XXL"], "url": "https://northline-bot.onrender.com/demo.html#everyday-tee" },
+    { "name": "Cargo Sweatpants", "price": "$65", "sizes": ["S", "M", "L", "XL"], "url": "https://northline-bot.onrender.com/demo.html#cargo-sweatpants" },
+    { "name": "Storm Shell Jacket", "price": "$145", "sizes": ["S", "M", "L", "XL"], "url": "https://northline-bot.onrender.com/demo.html#storm-shell-jacket" },
+    { "name": "Wool Overshirt", "price": "$118", "sizes": ["S", "M", "L", "XL", "XXL"], "url": "https://northline-bot.onrender.com/demo.html#wool-overshirt" },
+    { "name": "Pleated Track Trouser", "price": "$88", "sizes": ["S", "M", "L", "XL"], "url": "https://northline-bot.onrender.com/demo.html#pleated-track-trouser" },
+    { "name": "Thermal Waffle Longsleeve", "price": "$46", "sizes": ["XS", "S", "M", "L", "XL"], "url": "https://northline-bot.onrender.com/demo.html#thermal-waffle-longsleeve" },
+    { "name": "Corduroy Camp Cap", "price": "$28", "sizes": ["One Size"], "url": "https://northline-bot.onrender.com/demo.html#corduroy-camp-cap" },
+    { "name": "Commuter Duffel 35L", "price": "$96", "sizes": ["35L"], "url": "https://northline-bot.onrender.com/demo.html#commuter-duffel-35l" }
   ]
 }

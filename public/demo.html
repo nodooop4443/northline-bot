@@ -1,14 +1,452 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Northline Apparel — Widget Demo</title>
-</head>
-<body style="font-family: system-ui, sans-serif; padding: 40px;">
-  <h1>Northline Apparel</h1>
-  <p>Heavyweight Hoodie — $78 | Everyday Tee — $34 | Cargo Sweatpants — $65</p>
+  <title>Northline Apparel — Essentials Storefront</title>
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --surface: #ffffff;
+      --ink: #141413;
+      --muted: #666560;
+      --line: #e4e3de;
+      --accent: #141413;
+    }
 
-<script src="/widget.js" defer></script>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--ink);
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      padding: 8px 16px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 246, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 40px 36px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 52ch;
+      margin-bottom: 20px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .meta-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .meta-box strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .meta-box span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+    }
+
+    .thumb {
+      height: 210px;
+      background: var(--swatch, #e9e8e2);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 16px;
+      position: relative;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .sizes {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    .btn {
+      flex: 1;
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn.primary {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .info-strip {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .info-card h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .info-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid, .info-strip {
+        grid-template-columns: 1fr;
+      }
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Free shipping on orders over $120 · 30-day easy returns · Demo storefront for AI support widget</div>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">NORTHLINE APPAREL</a>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-cat="all">All (9)</button>
+        <button class="filter-btn" data-cat="outerwear">Outerwear</button>
+        <button class="filter-btn" data-cat="tops">Tops</button>
+        <button class="filter-btn" data-cat="bottoms">Bottoms</button>
+        <button class="filter-btn" data-cat="accessories">Accessories</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">FW26 Core Collection</div>
+        <h1>Architectural basics built for daily rotation.</h1>
+        <p>
+          Midweight fleece, brushed cotton tees, and weather-resistant layers. Ask the assistant in the bottom-right corner about sizing, stock, or exact product links.
+        </p>
+        <div class="hero-meta">
+          <div class="meta-box">
+            <strong>480 GSM</strong>
+            <span>Loopback fleece</span>
+          </div>
+          <div class="meta-box">
+            <strong>24–48h</strong>
+            <span>Dispatch window</span>
+          </div>
+          <div class="meta-box">
+            <strong>30 Days</strong>
+            <span>Free size exchanges</span>
+          </div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="eyebrow">Live Widget Demo</div>
+        <h3>Try these prompts in Chat</h3>
+        <p>• "Do you have a waterproof jacket for rain?"</p>
+        <p>• "How does the Heavyweight Hoodie fit?"</p>
+        <p>• "Shipping times to UK/EU and bulk orders?"</p>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <h2>Catalog</h2>
+      <span id="countLabel">Showing 9 items</span>
+    </div>
+
+    <section class="grid" id="catalogGrid"></section>
+
+    <section class="info-strip">
+      <div class="info-card">
+        <h3>Shipping</h3>
+        <p>US & Canada: 3–5 business days ($8 flat, free over $120). UK & EU: 5–8 business days ($14 flat).</p>
+      </div>
+      <div class="info-card">
+        <h3>Returns & Exchanges</h3>
+        <p>30-day unworn returns with tags attached. Instant size exchanges on hoodies, tees, and outerwear.</p>
+      </div>
+      <div class="info-card">
+        <h3>Support & Wholesale</h3>
+        <p>Questions or team orders: support@northlineapparel.com or leave your email inside the chat widget.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Northline Apparel Demo · Powered by AI Sales & Support Widget</footer>
+
+  <script>
+    const PRODUCTS = [
+      { name: "Heavyweight Hoodie", category: "tops", price: "$78", sizes: "XS–XXL", swatch: "#d6d3cb", desc: "Boxy 480 GSM organic cotton hoodie with double-lined hood." },
+      { name: "Everyday Tee", category: "tops", price: "$34", sizes: "XS–XXL", swatch: "#e5e3dc", desc: "260 GSM combed jersey tee with ribbed collar that holds shape." },
+      { name: "Cargo Sweatpants", category: "bottoms", price: "$65", sizes: "S–XL", swatch: "#cfd2cc", desc: "Relaxed tapered fleece pants with gusseted utility pockets." },
+      { name: "Storm Shell Jacket", category: "outerwear", price: "$145", sizes: "S–XL", swatch: "#c2c9cf", desc: "3-layer seam-sealed wind and rain shell with packable hood." },
+      { name: "Wool Overshirt", category: "outerwear", price: "$118", sizes: "S–XXL", swatch: "#cbbba8", desc: "Structured brushed wool-blend overshirt for transitional weather." },
+      { name: "Pleated Track Trouser", category: "bottoms", price: "$88", sizes: "S–XL", swatch: "#d4d4d8", desc: "Water-repellent nylon weave with clean drape and zip cuffs." },
+      { name: "Thermal Waffle Longsleeve", category: "tops", price: "$46", sizes: "XS–XL", swatch: "#ddd6ce", desc: "Breathable honeycomb knit designed for layering under shells." },
+      { name: "Corduroy Camp Cap", category: "accessories", price: "$28", sizes: "One Size", swatch: "#c7b9a5", desc: "5-panel low-profile cap with adjustable strapback closure." },
+      { name: "Commuter Duffel 35L", category: "accessories", price: "$96", sizes: "35L", swatch: "#c5c7c4", desc: "Ballistic nylon weekender with laptop sleeve and shoe pocket." }
+    ];
+
+    const grid = document.getElementById("catalogGrid");
+    const countLabel = document.getElementById("countLabel");
+    const filters = document.getElementById("filters");
+
+    function render(cat = "all") {
+      const list = cat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === cat);
+      countLabel.textContent = `Showing ${list.length} item${list.length === 1 ? "" : "s"}`;
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <div class="thumb" style="--swatch:${p.swatch}">
+            <span class="tag">${p.category}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">${p.name}</h3>
+              <span class="price">${p.price}</span>
+            </div>
+            <p class="card-desc">${p.desc}</p>
+            <div class="sizes">Sizes: ${p.sizes}</div>
+            <div class="card-actions">
+              <button class="btn primary" onclick="askAbout('${p.name.replace(/'/g, "\\'")}')">Ask AI</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function askAbout(name) {
+      const input = document.querySelector('input[placeholder*="question"], textarea[placeholder*="question"]');
+      const chatToggle = Array.from(document.querySelectorAll("button")).find(b => b.textContent.trim() === "Chat");
+      if (chatToggle && !input) chatToggle.click();
+      setTimeout(() => {
+        const inp = document.querySelector('input[placeholder*="question"], textarea[placeholder*="question"]');
+        if (inp) {
+          inp.focus();
+          inp.value = `Tell me about the ${name} — sizing and availability?`;
+          inp.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      }, 120);
+    }
+
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      filters.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      render(btn.dataset.cat);
+    });
+
+    render();
+  </script>
+
+  <script src="/widget.js"></script>
 </body>
 </html>
