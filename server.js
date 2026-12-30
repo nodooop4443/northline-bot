@@ -101,6 +101,7 @@ Rules:
 5. Use the conversation history so follow-up questions stay grounded.
 6. If information is NOT in the Store Context, state clearly that you don't have that detail and ask for their email so ${supportEmail} can follow up.
 7. When a customer shows interest in buying a specific product or asks for a link/size, include the exact product URL from the Store Context as a plain https:// link (do NOT use Markdown [text](url) syntax). Only ask for their email if they need custom help, bulk orders, or have an issue you cannot resolve.
+8. ALWAYS reply in the exact language of the user's latest message (Georgian, English, Spanish, etc.). Keep exact product names and plain https:// URLs unchanged, while translating surrounding explanations, sizes/shipping labels, and questions into the user's language.
 
 Store Context:
 ${storeContext}
